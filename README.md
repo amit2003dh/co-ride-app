@@ -1,30 +1,30 @@
-# 🚗 Co-Ride App
+#  Co-Ride App
 
 A modern and responsive MERN stack application that allows users to book and offer rides conveniently. The project provides real-time interactions, role-based access, and a seamless user experience.
 
-🔗 **Live Site**: [https://co-ride-app.vercel.app](https://co-ride-app.vercel.app)
+ **Live Site**: [https://co-ride-app.vercel.app](https://co-ride-app.vercel.app)
 
 ---
 
-## 📌 Features
+##  Features
 
-- 🔐 **Authentication & Authorization** (Login / Signup)
-- 👥 **Role-based access** (Rider & Passenger)
-- 📅 **Book / Offer Rides**
-- 🗺️ **View Available Rides**
-- 🛒 **Cart functionality for bookings**
-- 📜 **Ride History and Upcoming Rides**
-- 🧾 **Coupon Code Support**
-- 🌙 **Dark Mode Support**
-- 💬 **Toast Notifications**
-- ⚙️ **Admin/User Dashboard**
-- ✅ **Responsive UI using Tailwind CSS + ShadCN UI**
-- ⚡ **Real-time functionality with Socket.IO**
-- 📦 **Deployed on Vercel (Frontend) and Render (Backend)**
+-  **Authentication & Authorization** (Login / Signup)
+-  **Role-based access** (Rider & Passenger)
+- **Book / Offer Rides**
+-  **View Available Rides**
+-  **Cart functionality for bookings**
+-  **Ride History and Upcoming Rides**
+-  **Coupon Code Support**
+-  **Dark Mode Support**
+-  **Toast Notifications**
+-  **Admin/User Dashboard**
+-  **Responsive UI using Tailwind CSS + ShadCN UI**
+-  **Real-time functionality with Socket.IO**
+-  **Deployed on Vercel (Frontend) and Render (Backend)**
 
 ---
 
-## 🚀 Tech Stack
+##  Tech Stack
 
 ### Frontend
 
@@ -50,7 +50,7 @@ A modern and responsive MERN stack application that allows users to book and off
 
 ---
 
-## 📁 Folder Structure
+##  Folder Structure
 
 ```bash
 Co-Ride-App/
