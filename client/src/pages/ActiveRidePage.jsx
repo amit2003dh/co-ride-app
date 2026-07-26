@@ -114,7 +114,7 @@ import LiveMap from '../components/LiveMap';
 import ChatBox from '../components/ChatBox';
 import Spinner from '../components/Spinner';
 
-const SOCKET_SERVER_URL = "https://co-ride-app.onrender.com";
+const SOCKET_SERVER_URL = import.meta.env.VITE_SOCKET_URL || window.location.origin;
 
 const ActiveRidePage = () => {
     const { rideId } = useParams();

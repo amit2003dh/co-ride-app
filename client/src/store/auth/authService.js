@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL + 'auth/';
+const API_BASE = import.meta.env.VITE_API_URL || '/api/';
+const API_URL = (API_BASE.endsWith('/') ? API_BASE : API_BASE + '/') + 'auth/';
 
 // Register user - just returns token data
 const register = async (userData) => {

@@ -25,39 +25,44 @@ const io = new Server(server, {
 // Razorpay Webhook - must be before express.json() for raw body
 app.post('/api/rides/payments/webhook', express.raw({type: 'application/json'}), async (req, res) => {
     const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
-    const shasum = crypto.createHmac('sha256', secret);
-    shasum.update(JSON.stringify(req.body));
-    const digest = shasum.digest('hex');
+    if (!secret) {
+        console.warn('RAZORPAY_WEBHOOK_SECRET is not set');
+        return res.status(500).json({ status: 'error', message: 'Webhook secret not configured' });
+    }
+    
+    try {
+        const shasum = crypto.createHmac('sha256', secret);
+        shasum.update(req.body);
+        const digest = shasum.digest('hex');
 
-    if (digest === req.headers['x-razorpay-signature']) {
-        const event = req.body;
-        if (event.event === 'payment.captured') {
-            const payment = event.payload.payment.entity;
-            const rideId = payment.notes.rideId;
-            const passengerId = payment.notes.passengerId;
+        if (digest === req.headers['x-razorpay-signature']) {
+            const event = JSON.parse(req.body.toString());
+            if (event.event === 'payment.captured') {
+                const payment = event.payload.payment.entity;
+                const rideId = payment.notes?.rideId;
+                const passengerId = payment.notes?.passengerId;
 
-            try {
-                const ride = await Ride.findById(rideId).populate('passengers.user', 'name');
-                if (ride) {
-                    const passenger = ride.passengers.find(p => p.user._id.toString() === passengerId);
-                    if (passenger && passenger.paymentStatus !== 'paid') {
-                        passenger.paymentStatus = 'paid';
-                        await ride.save();
-                        console.log(`Payment status updated for user ${passengerId} on ride ${rideId}`);
-                        
-                        // --- NEW LOGIC ---
-                        // Emit an event to the ride room to notify the driver
-                        io.to(rideId).emit('paymentSuccess', { 
-                            message: `Payment received from ${passenger.user.name}`,
-                            rideId: rideId,
-                            passengerId: passengerId
-                        });
+                if (rideId && passengerId) {
+                    const ride = await Ride.findById(rideId).populate('passengers.user', 'name');
+                    if (ride) {
+                        const passenger = ride.passengers.find(p => p.user._id.toString() === passengerId);
+                        if (passenger && passenger.paymentStatus !== 'paid') {
+                            passenger.paymentStatus = 'paid';
+                            await ride.save();
+                            console.log(`Payment status updated for user ${passengerId} on ride ${rideId}`);
+                            
+                            io.to(rideId).emit('paymentSuccess', { 
+                                message: `Payment received from ${passenger.user?.name || 'passenger'}`,
+                                rideId: rideId,
+                                passengerId: passengerId
+                            });
+                        }
                     }
                 }
-            } catch (err) {
-                console.error('Error in webhook:', err);
             }
         }
+    } catch (err) {
+        console.error('Error in webhook processing:', err);
     }
     res.status(200).json({ status: 'ok' });
 });

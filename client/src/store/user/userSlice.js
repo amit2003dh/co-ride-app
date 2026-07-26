@@ -36,7 +36,7 @@ export const userSlice = createSlice({
     name: 'user',
     initialState,
     reducers: {
-        reset: (state) => initialState,
+        reset: () => initialState,
     },
     extraReducers: (builder) => {
         builder

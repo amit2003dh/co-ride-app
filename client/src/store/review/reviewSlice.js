@@ -32,7 +32,7 @@ export const reviewSlice = createSlice({
     name: 'reviews',
     initialState,
     reducers: {
-        reset: (state) => initialState
+        reset: () => initialState
     },
     extraReducers: (builder) => {
         builder

@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL + 'admin/';
+const API_BASE = import.meta.env.VITE_API_URL || '/api/';
+const API_URL = (API_BASE.endsWith('/') ? API_BASE : API_BASE + '/') + 'admin/';
 
 const getStats = async (token) => {
     const config = { headers: { Authorization: `Bearer ${token}` } };

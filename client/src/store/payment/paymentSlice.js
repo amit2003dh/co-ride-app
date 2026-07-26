@@ -22,7 +22,7 @@ export const paymentSlice = createSlice({
     name: 'payment',
     initialState,
     reducers: {
-        reset: (state) => initialState
+        reset: () => initialState
     },
     extraReducers: (builder) => {
         builder

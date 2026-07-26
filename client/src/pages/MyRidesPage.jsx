@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { getMyOfferedRides, getMyBookedRides, reset, startRide, endRide , manageBookingRequest } from '../store/ride/rideSlice';
+import { getMyBookedRides, reset, startRide, endRide , manageBookingRequest } from '../store/ride/rideSlice';
 import { createOrder } from '../store/payment/paymentSlice';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,6 @@ const MyRidesPage = () => {
     const navigate = useNavigate();
     const { offeredRides, bookedRides, isLoading } = useSelector((state) => state.rides);
     const { user } = useSelector((state) => state.auth);
-    const { isLoading: isPaymentLoading } = useSelector((state) => state.payment);
     const currentUserId = user?.data?._id;
 
     const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
@@ -75,7 +74,7 @@ const MyRidesPage = () => {
                     name: "Co-Ride",
                     description: `Payment for ride to ${ride.to.text}`,
                     order_id: order.id,
-                    handler: function (response) {
+                    handler: function () {
                         toast.success("Payment successful!");
                         navigate('/dashboard');
                     },
